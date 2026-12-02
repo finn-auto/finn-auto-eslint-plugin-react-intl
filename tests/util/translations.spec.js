@@ -9,22 +9,25 @@ describe('Util/Translations', function () {
             context = {
                 id: 'id-missing',
                 settings: {
-                    localeFiles:[ 'tests/mocks/locale_a.json', 'tests/mocks/locale_b.json' ]
+                    localeFiles:[ 'tests/mocks/en-US.json', 'tests/mocks/de-DE.json' ]
                 }
             }
         });
 
-        it('returns all the translation keys', function () {
+        const expectedKeys = {
+            'en-US': ['in_a_example', 'in_a_another_example', 'in_b_example', 'in_b_another_example', 'only_en_example'],
+            'de-DE': ['in_a_example', 'in_a_another_example', 'in_b_example', 'in_b_another_example']
+        };
+
+        it('returns translation keys by locale', function () {
             const keys = translations.getIntlIds(context);
-            expect(keys).toBeInstanceOf(Array);
-            expect(keys.length).toEqual(4);
+            expect(keys).toEqual(expectedKeys);
         });
 
         it('returns all the translation keys with project root', function () {
             context.settings.projectRoot = path.join(__dirname, '..', '..');
             const keys = translations.getIntlIds(context);
-            expect(keys).toBeInstanceOf(Array);
-            expect(keys.length).toEqual(4);
+            expect(keys).toEqual(expectedKeys);
         });
 
         it('throws exception if localeFiles are not provided', function () {

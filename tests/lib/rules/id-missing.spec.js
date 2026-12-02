@@ -13,7 +13,7 @@ const parserOptions = {
 const defaultLocales = defaultSettings.configs.recommended.settings;
 
 const settings = {
-  localeFiles: ['tests/mocks/locale_a.json', 'tests/mocks/locale_b.json']
+  localeFiles: ['tests/mocks/en-US.json', 'tests/mocks/de-DE.json']
 };
 
 const ruleTester = new RuleTester({ parserOptions });
@@ -92,74 +92,84 @@ ruleTester.run('id-missing', rule, {
 
   invalid: [
     {
+      code: "formatMessage({ id: 'only_en_example' })",
+      settings,
+      errors: ['Missing id: only_en_example in de-DE']
+    },
+    {
+      code: 'formatMessage({ id: `only_en_${bogus}` })',
+      settings,
+      errors: ['Missing id pattern: only_en_* in de-DE']
+    },
+    {
       code: "<FormattedMessage id='in_a_missing_default_example' />",
       settings: defaultLocales,
-      errors: ['Missing id: in_a_missing_default_example']
+      errors: ['Missing id: in_a_missing_default_example in en-US']
     },
     {
       code: "<FormattedMessage id='in_a_missing_example' />",
       settings,
-      errors: ['Missing id: in_a_missing_example']
+      errors: ['Missing id: in_a_missing_example in en-US, de-DE']
     },
     {
       code: "<FormattedMessage id='bad_missing_example' />",
       settings,
-      errors: ['Missing id: bad_missing_example']
+      errors: ['Missing id: bad_missing_example in en-US, de-DE']
     },
     {
       code: '<FormattedMessage id={`in_b_${bogus}_missing`} />',
       settings,
-      errors: ['Missing id pattern: in_b_*_missing']
+      errors: ['Missing id pattern: in_b_*_missing in en-US, de-DE']
     },
     {
       code: "formatMessage({ id: 'in_a_missing_example' })",
       settings,
-      errors: ['Missing id: in_a_missing_example']
+      errors: ['Missing id: in_a_missing_example in en-US, de-DE']
     },
     {
       code: "formatMessage({ id: 'bad_missing_example' })",
       settings,
-      errors: ['Missing id: bad_missing_example']
+      errors: ['Missing id: bad_missing_example in en-US, de-DE']
     },
     {
       code: 'formatMessage({ id: `in_b_${bogus}_missing` })',
       settings,
-      errors: ['Missing id pattern: in_b_*_missing']
+      errors: ['Missing id pattern: in_b_*_missing in en-US, de-DE']
     },
     {
       code: "intl.formatMessage({ id: 'in_a_missing_example' })",
       settings,
-      errors: ['Missing id: in_a_missing_example']
+      errors: ['Missing id: in_a_missing_example in en-US, de-DE']
     },
     {
       code: "intl.formatMessage({ id: 'bad_missing_example' })",
       settings,
-      errors: ['Missing id: bad_missing_example']
+      errors: ['Missing id: bad_missing_example in en-US, de-DE']
     },
     {
       code: 'intl.formatMessage({ id: `in_b_${bogus}_missing` })',
       settings,
-      errors: ['Missing id pattern: in_b_*_missing']
+      errors: ['Missing id pattern: in_b_*_missing in en-US, de-DE']
     },
     {
       code: "defineMessage({ id: 'in_a_missing_example' })",
       settings,
-      errors: ['Missing id: in_a_missing_example']
+      errors: ['Missing id: in_a_missing_example in en-US, de-DE']
     },
     {
       code: "defineMessage({ id: 'bad_missing_example' })",
       settings,
-      errors: ['Missing id: bad_missing_example']
+      errors: ['Missing id: bad_missing_example in en-US, de-DE']
     },
     {
       code: 'defineMessage({ id: `in_b_${bogus}_missing` })',
       settings,
-      errors: ['Missing id pattern: in_b_*_missing']
+      errors: ['Missing id pattern: in_b_*_missing in en-US, de-DE']
     },
     {
       code: "defineMessages({ msg1: { id: `in_a_${bogus}_missing` }, msg2: { id: 'bad_missing_example' }})",
       settings,
-      errors: ['Missing id pattern: in_a_*_missing', 'Missing id: bad_missing_example']
+      errors: ['Missing id pattern: in_a_*_missing in en-US, de-DE', 'Missing id: bad_missing_example in en-US, de-DE']
     }
   ]
 });
